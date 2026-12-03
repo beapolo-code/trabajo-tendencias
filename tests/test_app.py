@@ -44,6 +44,14 @@ class TestApp:
         respuesta = self.client.get(f"/saludo/{nombre}")
         assert respuesta.json["saludo"] == esperado
 
+    # ---------- GET /version ----------
+
+    def test_get_version(self):
+        respuesta = self.client.get("/version")
+        assert respuesta.status_code == 200
+        assert respuesta.json["status"] == "ok"
+        assert respuesta.json["app"] == "Mi App Web"
+
     # ---------- GET /health ----------
 
     def test_get_health(self):

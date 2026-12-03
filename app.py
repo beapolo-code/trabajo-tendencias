@@ -28,5 +28,15 @@ def health():
     return jsonify(status="ok")
 
 
+@app.route("/version")
+def version():
+    """Ruta de versión: identifica la aplicación personalizada."""
+    return jsonify(
+        app="Mi App Web",
+        version="1.0.0",
+        status="ok",
+    )
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
